@@ -1,6 +1,6 @@
 # SAVO — сайт-визитка (Берлин / Бранденбург)
 
-Одностраничник для компании SAVO: Entrümpelung, Haushaltsauflösung, Umzug, Transport, Rückbau и Endreinigung. Дизайн — согласованный с заказчиком вариант A «Midnight Gold» плюс интерактивный калькулятор стоимости из варианта B.
+Одностраничник для компании SAVO: Entrümpelung, Haushaltsauflösung, Umzug, Transport, Rückbau, Endreinigung, Gartenarbeit и Facility Management. Дизайн — согласованный с заказчиком вариант A «Midnight Gold» плюс интерактивный калькулятор стоимости из варианта B.
 
 Стек: **Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Motion**. Сборка статическая (`output: "export"`), поэтому сайт кладётся на любой хостинг или CDN без Node на сервере.
 
@@ -51,7 +51,9 @@ pnpm assets   # перекачает и пересоберёт public/images + �
 pnpm brand    # обновит иконки и og.jpg
 ```
 
-Сейчас используются лицензионно-свободные фото с Unsplash, кроме пары **vorher / nachher** (и vorher2 / nachher2) — это фото заказчика. **Сервисные кадры и hero стоит заменить на реальные фотографии работ.** Пара vorher/nachher кропается в портрете 3:4; обе пары показываются рядом в сетке.
+Используются фото заказчика и лицензированные стоковые фотографии с Unsplash и Pexels. **Стоковые сервисные кадры и hero стоит заменить на реальные фотографии работ.** Пара vorher/nachher кропается в портрете 3:4; обе пары показываются рядом в сетке.
+
+Для услуги Gartenarbeit & Facility Management используется согласованная фотография [Aleksander Dumała / Pexels](https://www.pexels.com/photo/man-cutting-a-hedge-with-a-trimmer-in-the-garden-24595769/) по [лицензии Pexels](https://www.pexels.com/license/), сохранённая локально как `service-gartenpflege.webp`.
 
 ## SEO и индексация в Google
 

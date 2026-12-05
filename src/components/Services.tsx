@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { services } from "@/lib/site";
-import { images, type ImageName } from "@/lib/images.generated";
+import { images } from "@/lib/images.generated";
 import { CheckIcon } from "./icons";
+import { DeliveryCalculator } from "./DeliveryCalculator";
 import { Reveal } from "./ui/Reveal";
 
 export function Services() {
@@ -11,7 +12,7 @@ export function Services() {
         <Reveal className="sec-head">
           <span className="eyebrow">Unsere Kernkompetenzen</span>
           <h2>
-            Drei Bereiche.
+            Vier Bereiche.
             <br />
             Ein Ansprechpartner.
           </h2>
@@ -23,7 +24,7 @@ export function Services() {
 
         <div className="services">
           {services.map((service) => {
-            const photo = images[service.image as ImageName];
+            const photo = images[service.image];
             return (
               <Reveal as="article" className="svc" key={service.id}>
                 <div className="svc-body">
@@ -42,6 +43,7 @@ export function Services() {
                       </li>
                     ))}
                   </ul>
+                  {service.id === "umzug" && <DeliveryCalculator />}
                 </div>
                 <div className="svc-media">
                   <span className="tag">{service.tag}</span>

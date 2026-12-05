@@ -31,6 +31,49 @@ const rows = () => page.$$eval(".calc-rows b", (els) => els.map((e) => e.textCon
 const initialPrice = await price();
 const initialRows = await rows();
 
+// Новый калькулятор доставки: только PLZ, без изменения основного расчёта.
+const deliveryForm = ".delivery-calc";
+const deliveryInput = "#delivery-postal-code";
+const deliveryFeedback = () => page.$eval("#delivery-feedback", (el) => el.textContent);
+async function enterPostalCode(code) {
+  await page.focus(deliveryInput);
+  await page.keyboard.down("Control");
+  await page.keyboard.press("A");
+  await page.keyboard.up("Control");
+  await page.keyboard.press("Backspace");
+  await page.type(deliveryInput, code);
+  await page.click(`${deliveryForm} button[type="submit"]`);
+}
+await enterPostalCode("10115");
+const deliveryAmount = async () => Number(await page.$eval(".delivery-result strong", (el) => el.textContent.replace(/\s*€$/, "")));
+const inRange = (amount, min, max) => Number.isInteger(amount) && amount >= min && amount <= max;
+const berlinAmount = await deliveryAmount();
+check("доставка: Берлин", inRange(berlinAmount, 70, 100), await deliveryFeedback());
+await page.click(`${deliveryForm} button[type="submit"]`);
+check("доставка: цена не меняется для того же индекса", (await deliveryAmount()) === berlinAmount);
+await enterPostalCode("12529");
+check("доставка: за Берлином (Schönefeld)", inRange(await deliveryAmount(), 110, 150), await deliveryFeedback());
+await enterPostalCode("14467");
+check("доставка: Потсдам", inRange(await deliveryAmount(), 110, 150), await deliveryFeedback());
+await enterPostalCode("1234");
+check("доставка: неполный индекс", (await page.$eval(deliveryInput, (el) => el.getAttribute("aria-invalid"))) === "true" && !(await deliveryFeedback()).includes("€"));
+await enterPostalCode("abcde");
+check("доставка: буквы отклоняются", (await page.$eval(deliveryInput, (el) => el.getAttribute("aria-invalid"))) === "true");
+await enterPostalCode("14199");
+check("доставка: окраина Берлина", inRange(await deliveryAmount(), 70, 100));
+await page.focus(deliveryInput);
+await page.keyboard.press("Backspace");
+check("доставка: при изменении PLZ старый результат исчезает", (await deliveryFeedback()) === "");
+check("доставка: основной калькулятор не изменился", (await price()) === initialPrice);
+const newServices = ["Gartenarbeit jeglicher Art", "Facility Management"];
+const serviceList = await page.$$eval(".svc:nth-child(4) .svc-body li b", (els) => els.map((el) => el.textContent));
+const formOptions = await page.$$eval("#f-service option", (els) => els.map((el) => el.textContent));
+const newCard = await page.$eval(".svc:nth-child(4)", (el) => ({
+  title: el.querySelector("h3")?.textContent,
+  photo: el.querySelector("img")?.getAttribute("src"),
+}));
+check("новые услуги: четвёртая карточка и форма", newCard.title === "Gartenarbeit & Facility Management" && newCard.photo.includes("service-gartenpflege.webp") && newServices.every((name) => serviceList.includes(name) && formOptions.includes(name)));
+
 // смена услуги должна менять сумму
 await page.click('.opts[aria-labelledby="calc-service"] button:nth-child(3)');
 await new Promise((r) => setTimeout(r, 700));
@@ -122,6 +165,16 @@ await page.close();
 const mob = await browser.newPage();
 await mob.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
 await mob.goto(BASE, { waitUntil: "networkidle0" });
+await mob.type(deliveryInput, "12679");
+await mob.focus(deliveryInput);
+await mob.keyboard.press("Enter");
+await mob.waitForSelector(".delivery-result");
+const deliveryMobile = await mob.$eval(deliveryForm, (el) => ({
+  fits: el.scrollWidth <= el.clientWidth,
+  price: Number(el.querySelector(".delivery-result strong")?.textContent.replace(/\s*€$/, "")),
+  overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+}));
+check("доставка: мобильная версия", deliveryMobile.fits && !deliveryMobile.overflow && inRange(deliveryMobile.price, 70, 100), deliveryMobile);
 await mob.click(".burger");
 await new Promise((r) => setTimeout(r, 600));
 

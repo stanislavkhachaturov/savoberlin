@@ -174,7 +174,39 @@ export const services = [
       },
     ],
   },
+  {
+    id: "gartenpflege",
+    number: "04",
+    kicker: "Rundum gepflegt",
+    title: "Gartenarbeit & Facility Management",
+    lead: "Ob privater Garten, Wohnanlage oder Gewerbeobjekt: Wir kümmern uns um Ihre Grünflächen und Immobilien — zuverlässig, gründlich und abgestimmt auf Ihren Bedarf.",
+    tag: "Nach Vereinbarung",
+    image: "service-gartenpflege",
+    alt: "Gartenarbeiter beim Schneiden einer grünen Hecke mit einer Heckenschere",
+    items: [
+      {
+        term: "Gartenarbeit jeglicher Art",
+        text: "Von Rasenpflege und Heckenschnitt bis zu weiteren Gartenarbeiten nach Absprache",
+      },
+      {
+        term: "Facility Management",
+        text: "Zuverlässige Objektbetreuung und Pflege von Immobilien und Außenanlagen nach individuellem Bedarf",
+      },
+    ],
+  },
 ] as const;
+
+export const deliveryCalculator = {
+  title: "Möchten Sie wissen, was Ihre Lieferung kostet?",
+  postalCodeLabel: "Geben Sie Ihre Postleitzahl ein",
+  placeholder: "z. B. 10115",
+  submit: "Preis berechnen",
+  error: "Bitte geben Sie eine fünfstellige deutsche Postleitzahl ein.",
+  resultLabel: "Unverbindlicher Richtpreis",
+  berlin: { label: "Innerhalb Berlins" },
+  outside: { label: "Außerhalb Berlins" },
+  note: "Richtpreise für Berlin und das Umland. Den endgültigen Preis und das Liefergebiet bestätigen wir bei Ihrer Anfrage.",
+} as const;
 
 export const advantages = [
   {
@@ -371,6 +403,8 @@ export const contact = {
       "Umzug / Transport",
       "Rückbau / Entkernung",
       "Endreinigung",
+      "Gartenarbeit jeglicher Art",
+      "Facility Management",
       "Sonstiges",
     ],
     message: {
@@ -421,7 +455,7 @@ type ContactRow = {
 
 export const footer = {
   about:
-    "Entrümpelung, Haushaltsauflösung, Umzug, Transport, Rückbau und Reinigung in Berlin und Brandenburg. Kostenlose Möbeldemontage, 30 % Neukunden-Rabatt, 24/7 erreichbar.",
+    "Entrümpelung, Haushaltsauflösung, Umzug, Transport, Rückbau, Reinigung, Gartenarbeit und Facility Management in Berlin und Brandenburg. Kostenlose Möbeldemontage, 30 % Neukunden-Rabatt, 24/7 erreichbar.",
   social: [
     {
       label: "Instagram",
@@ -438,6 +472,8 @@ export const footer = {
         { label: "Umzug & Transport", href: "/#leistungen" },
         { label: "Entkernung & Abbruch", href: "/#leistungen" },
         { label: "Endreinigung", href: "/#leistungen" },
+        { label: "Gartenarbeit jeglicher Art", href: "/#leistungen" },
+        { label: "Facility Management", href: "/#leistungen" },
       ],
     },
     {

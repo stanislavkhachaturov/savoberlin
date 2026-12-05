@@ -25,6 +25,8 @@ const SOURCES = {
   "service-entruempelung": { local: true },
   "service-umzug": { local: true },
   "service-rueckbau": { id: "1634586648651-f1fb9ec10d90", width: 1400, ratio: 4 / 3 },
+  // Aleksander Dumała / Pexels: https://www.pexels.com/photo/24595769/
+  "service-gartenpflege": { local: true },
 
   vorher: { local: true },
   nachher: { local: true },
@@ -95,7 +97,7 @@ for (const [name, source] of Object.entries(SOURCES)) {
 }
 
 const body = `// Сгенерировано автоматически: pnpm assets. Не редактировать вручную.
-// vorher/nachher — локальные фото заказчика; остальное — Unsplash.
+// vor/nachher — локальные фото заказчика; сервисные фото — заказчик, Unsplash и Pexels.
 
 export type SiteImage = {
   src: string;

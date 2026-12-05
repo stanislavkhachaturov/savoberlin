@@ -1,5 +1,5 @@
 // Сгенерировано автоматически: pnpm assets / обновление манифеста. Не редактировать вручную.
-// vorher*/nachher* — фото заказчика; остальное — Unsplash.
+// Фото заказчика, Unsplash и Pexels.
 
 export type SiteImage = {
   src: string;
@@ -38,6 +38,12 @@ export const images = {
     "width": 1400,
     "height": 1050,
     "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQBACdASoYABIAPuFcqU2opSQiMAwBEBwJZwDGfCPtb2FCJqxm2p4deKQ7wyfdOAD6ZuDRqdwc3GC++o1WGBNxgFeRjhdH+8OignTv2WaSM+ACZXE004HOwAA="
+  },
+  "service-gartenpflege": {
+    "src": "/images/service-gartenpflege.webp",
+    "width": 1400,
+    "height": 1050,
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwBACdASoYABIAPu1qqVAppiOiqA1RMB2JZACzgBE/sooaZO+XIRspWExMyiiAAP00L3xChO1OdhQZ3ynX5w4P75DMm6pijJTJoIY9bzXIFMcSHt8gCBvI9Zx7pFjP20anpdo7QouEUDAA"
   },
   "vorher": {
     "src": "/images/vorher.webp",
