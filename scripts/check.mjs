@@ -45,22 +45,22 @@ async function enterPostalCode(code) {
   await page.click(`${deliveryForm} button[type="submit"]`);
 }
 await enterPostalCode("10115");
-const deliveryAmount = async () => Number(await page.$eval(".delivery-result strong", (el) => el.textContent.replace(/\s*€$/, "")));
-const inRange = (amount, min, max) => Number.isInteger(amount) && amount >= min && amount <= max;
-const berlinAmount = await deliveryAmount();
-check("доставка: Берлин", inRange(berlinAmount, 70, 100), await deliveryFeedback());
+const deliveryRange = async () =>
+  page.$eval(".delivery-result strong", (el) => el.textContent.replace(/\s+/g, " ").trim());
+const berlinRange = await deliveryRange();
+check("доставка: Берлин", berlinRange === "60 – 90 €", await deliveryFeedback());
 await page.click(`${deliveryForm} button[type="submit"]`);
-check("доставка: цена не меняется для того же индекса", (await deliveryAmount()) === berlinAmount);
+check("доставка: диапазон не меняется для того же индекса", (await deliveryRange()) === berlinRange);
 await enterPostalCode("12529");
-check("доставка: за Берлином (Schönefeld)", inRange(await deliveryAmount(), 110, 150), await deliveryFeedback());
+check("доставка: за Берлином (Schönefeld)", (await deliveryRange()) === "100 – 150 €", await deliveryFeedback());
 await enterPostalCode("14467");
-check("доставка: Потсдам", inRange(await deliveryAmount(), 110, 150), await deliveryFeedback());
+check("доставка: Потсдам", (await deliveryRange()) === "100 – 150 €", await deliveryFeedback());
 await enterPostalCode("1234");
 check("доставка: неполный индекс", (await page.$eval(deliveryInput, (el) => el.getAttribute("aria-invalid"))) === "true" && !(await deliveryFeedback()).includes("€"));
 await enterPostalCode("abcde");
 check("доставка: буквы отклоняются", (await page.$eval(deliveryInput, (el) => el.getAttribute("aria-invalid"))) === "true");
 await enterPostalCode("14199");
-check("доставка: окраина Берлина", inRange(await deliveryAmount(), 70, 100));
+check("доставка: окраина Берлина", (await deliveryRange()) === "60 – 90 €");
 await page.focus(deliveryInput);
 await page.keyboard.press("Backspace");
 check("доставка: при изменении PLZ старый результат исчезает", (await deliveryFeedback()) === "");
@@ -171,10 +171,10 @@ await mob.keyboard.press("Enter");
 await mob.waitForSelector(".delivery-result");
 const deliveryMobile = await mob.$eval(deliveryForm, (el) => ({
   fits: el.scrollWidth <= el.clientWidth,
-  price: Number(el.querySelector(".delivery-result strong")?.textContent.replace(/\s*€$/, "")),
+  price: el.querySelector(".delivery-result strong")?.textContent.replace(/\s+/g, " ").trim(),
   overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
 }));
-check("доставка: мобильная версия", deliveryMobile.fits && !deliveryMobile.overflow && inRange(deliveryMobile.price, 70, 100), deliveryMobile);
+check("доставка: мобильная версия", deliveryMobile.fits && !deliveryMobile.overflow && deliveryMobile.price === "60 – 90 €", deliveryMobile);
 await mob.click(".burger");
 await new Promise((r) => setTimeout(r, 600));
 

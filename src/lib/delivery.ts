@@ -32,7 +32,7 @@ export function deliveryZone(postalCode: string): DeliveryZone | null {
   return berlinPostalCodes.has(code) ? "berlin" : "outside";
 }
 
-export function randomDeliveryPrice(zone: DeliveryZone, random = Math.random): number {
-  const [min, max] = zone === "berlin" ? [70, 100] : [110, 150];
-  return min + Math.floor(random() * (max - min + 1));
+/** Unverbindliche Preisspanne (€) nach Zone — fest, kein Zufallswert. */
+export function deliveryPriceRange(zone: DeliveryZone): { min: number; max: number } {
+  return zone === "berlin" ? { min: 60, max: 90 } : { min: 100, max: 150 };
 }

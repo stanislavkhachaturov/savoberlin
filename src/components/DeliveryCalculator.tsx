@@ -1,15 +1,20 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
-import { deliveryZone, randomDeliveryPrice, type DeliveryZone } from "@/lib/delivery";
+import { useState, type FormEvent } from "react";
+import { deliveryPriceRange, deliveryZone, type DeliveryZone } from "@/lib/delivery";
 import { deliveryCalculator as copy } from "@/lib/site";
 import { ArrowIcon } from "./icons";
+
+type DeliveryResult = {
+  zone: DeliveryZone;
+  min: number;
+  max: number;
+};
 
 export function DeliveryCalculator() {
   const [postalCode, setPostalCode] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [result, setResult] = useState<{ zone: DeliveryZone; price: number } | null>(null);
-  const prices = useRef(new Map<string, number>());
+  const [result, setResult] = useState<DeliveryResult | null>(null);
   const invalid = submitted && !result;
 
   function calculate(event: FormEvent<HTMLFormElement>) {
@@ -22,10 +27,8 @@ export function DeliveryCalculator() {
       return;
     }
 
-    // Dieselbe PLZ behält ihren Richtpreis, solange die Seite geöffnet ist.
-    const price = prices.current.get(code) ?? randomDeliveryPrice(zone);
-    prices.current.set(code, price);
-    setResult({ zone, price });
+    const { min, max } = deliveryPriceRange(zone);
+    setResult({ zone, min, max });
   }
 
   return (
@@ -64,7 +67,9 @@ export function DeliveryCalculator() {
               <span>{copy.resultLabel}</span>
               <b>{copy[result.zone].label}</b>
             </div>
-            <strong>{result.price} €</strong>
+            <strong>
+              {result.min} – {result.max} €
+            </strong>
           </div>
         )}
       </div>

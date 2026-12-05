@@ -212,10 +212,10 @@ export const deliveryCalculator = {
   placeholder: "z. B. 10115",
   submit: "Preis berechnen",
   error: "Bitte geben Sie eine fünfstellige deutsche Postleitzahl ein.",
-  resultLabel: "Unverbindlicher Richtpreis",
+  resultLabel: "Unverbindliche Preisspanne",
   berlin: { label: "Innerhalb Berlins" },
   outside: { label: "Außerhalb Berlins" },
-  note: "Richtpreise für Berlin und das Umland. Den endgültigen Preis und das Liefergebiet bestätigen wir bei Ihrer Anfrage.",
+  note: "Die Spanne ist eine Orientierung. Den genauen Preis und die Verfügbarkeit klären wir telefonisch.",
 } as const;
 
 export const advantages = [
