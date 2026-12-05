@@ -60,12 +60,12 @@ pnpm brand    # обновит иконки и og.jpg
 На сайте уже настроено:
 
 - `robots.txt` → разрешает индексацию, указывает sitemap
-- `sitemap.xml` → главная страница `https://savoberlin.de/`
-- meta title / description / Open Graph / Twitter Card
-- JSON-LD: **LocalBusiness** (адрес, телефон, 24/7, услуги, города), **WebSite**, **FAQPage**
-- canonical URL на главной
+- `sitemap.xml` → главная + страницы услуг (`/leistungen/...`)
+- meta title / description / Open Graph / Twitter Card на каждой индексируемой странице
+- JSON-LD: **LocalBusiness** (адрес, телефон, 24/7, услуги со ссылками, города), **WebSite**, **FAQPage**; на страницах услуг — **Service**, **BreadcrumbList**, FAQ
+- canonical URL на главной и на каждой услуге
 
-Правки SEO-текстов — в `src/lib/seo.ts` (title, description, keywords).
+Правки SEO главной — в `src/lib/seo.ts`. Тексты и SEO услуг — в `src/lib/service-pages.ts`.
 
 ## Как работает форма
 

@@ -1,3 +1,4 @@
+import { servicePageUrl } from "./service-pages";
 import { contacts, faq, legal, services, site } from "./site";
 
 /** Центральные SEO-данные — правки для Google здесь и в `site.ts` (контент). */
@@ -112,10 +113,12 @@ export function buildOrganizationJsonLd() {
           itemListElement: services.map((service, index) => ({
             "@type": "Offer",
             position: index + 1,
+            url: servicePageUrl(service.id),
             itemOffered: {
               "@type": "Service",
               name: service.title,
               description: service.lead,
+              url: servicePageUrl(service.id),
               areaServed: site.cities,
               provider: { "@id": organizationId },
             },

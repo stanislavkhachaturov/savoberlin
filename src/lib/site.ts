@@ -56,8 +56,18 @@ export const promo = {
   demontageText: "Möbeldemontage ist bei uns inklusive — ohne Aufpreis.",
 } as const;
 
+/** Пункты верхнего меню. У Leistungen — выпадающий список страниц услуг. */
 export const nav = [
-  { href: "/#leistungen", label: "Leistungen" },
+  {
+    href: "/#leistungen",
+    label: "Leistungen",
+    children: [
+      { href: "/leistungen/entruempelung/", label: "Entrümpelung" },
+      { href: "/leistungen/umzug/", label: "Umzug & Transport" },
+      { href: "/leistungen/rueckbau/", label: "Rückbau & Reinigung" },
+      { href: "/leistungen/gartenpflege/", label: "Garten & Facility" },
+    ],
+  },
   { href: "/#rechner", label: "Preisrechner" },
   { href: "/#warum", label: "Warum SAVO" },
   { href: "/#ablauf", label: "Ablauf" },
@@ -467,13 +477,10 @@ export const footer = {
     {
       title: "Leistungen",
       links: [
-        { label: "Entrümpelung", href: "/#leistungen" },
-        { label: "Haushaltsauflösung", href: "/#leistungen" },
-        { label: "Umzug & Transport", href: "/#leistungen" },
-        { label: "Entkernung & Abbruch", href: "/#leistungen" },
-        { label: "Endreinigung", href: "/#leistungen" },
-        { label: "Gartenarbeit jeglicher Art", href: "/#leistungen" },
-        { label: "Facility Management", href: "/#leistungen" },
+        { label: "Entrümpelung & Haushaltsauflösung", href: "/leistungen/entruempelung/" },
+        { label: "Umzug & Transport", href: "/leistungen/umzug/" },
+        { label: "Rückbau, Entkernung & Reinigung", href: "/leistungen/rueckbau/" },
+        { label: "Gartenarbeit & Facility", href: "/leistungen/gartenpflege/" },
       ],
     },
     {
