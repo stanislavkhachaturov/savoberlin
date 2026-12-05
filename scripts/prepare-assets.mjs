@@ -67,8 +67,11 @@ const SOURCES = {
     width: 1400,
     ratio: 4 / 3,
   },
-  // Локально зафиксировано — Unsplash-ID для этого кадра нестабилен
-  "gartenpflege-3": { local: true },
+  "gartenpflege-3": {
+    id: "1416879595882-3373a0480b5b",
+    width: 1400,
+    ratio: 4 / 3,
+  },
 
   vorher: { local: true },
   nachher: { local: true },

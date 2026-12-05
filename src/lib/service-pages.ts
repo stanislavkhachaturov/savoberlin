@@ -286,7 +286,7 @@ export const servicePages: ServicePageContent[] = [
       },
       {
         image: "gartenpflege-3",
-        alt: "Gartenarbeit mit Handschuhen und frischer Erde",
+        alt: "Gartenwerkzeug und Erde bei der Beetpflege",
       },
     ],
     faq: [

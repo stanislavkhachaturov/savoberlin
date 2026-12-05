@@ -31,7 +31,7 @@ export const images = {
     "src": "/images/gartenpflege-3.webp",
     "width": 1400,
     "height": 1050,
-    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwBACdASoYABIAPu1sq08ppiOiMBgIATAdiWIAnTH3AGBN3jWMqPGGR/kZmqBqyGAA+7iDuZBVKVgRp7Y0VmdFt9d+tpQLfp4Yj+gLco6GMsGHj+ZlnXKHw/wY61cM1h/thRbkjKIN0WethjTbBF0YDsfoQAAA"
+    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwBACdASoYABIAPu1kqk2ppaQiMAgBMB2JYwC7ACGhMnzlor5ofr/bfJoHbJaAAP6jA8HzPlRzwBxlJ6//WZFIwYe1Gt2Bascu8z1qUWv9OIm1Dzv4UR/bDb4ouTZOgME6oWZA0W8VZLLsNTawVsok2aSZFAAA"
   },
   "hero": {
     "src": "/images/hero.webp",
