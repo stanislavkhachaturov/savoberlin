@@ -49,13 +49,13 @@ export const images = {
     "src": "/images/entruempelung-2.webp",
     "width": 1400,
     "height": 1050,
-    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoYABIAPu1kqk+ppSOjMBgIATAdiUAYUAGOzQiRF6tSndasf1UAAP5o+RR3BsWhmXBbsyr8YpYMqkkC9C91pMpTPtMuVz1CxRrQC5++Gtx+ndEhH8GIEOI+0MIzPhXK8aD5Xi/DMa91dPAA"
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoYABIAPu1cqk6ppKOiMBgMATAdiUAWI9tILkSVLQXPcjZr2fB8w+JtiAD+jR/Ap0t1MYRMxZeMYd98M7t847UkH9Aos7BoJkKBoqhDBZ9ljhBQubnTQ8A7u+0UasZndsAAAA=="
   },
   "entruempelung-3": {
     "src": "/images/entruempelung-3.webp",
     "width": 1400,
     "height": 1050,
-    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwBACdASoYABIAPu1eq02ppKQiMBgMATAdiWMAxNgQ9KKiUdWj+RDDmzg5BTX2sjAA/tNsvjFgyH7SKWFJmy4BgV8fF/t1hBnI9zcVOUNlViZqnfy7MqdKj4fle3W5/YIlhvqgAAA="
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBQCdASoYABIAPuFeqE2opSQiMAwBEBwJYwC3uB4XXIgJOuaJu7Rgfq1xA+1oWzIAAPz4LzJNayo4D3NUYPiHL4m+0+Rjn8NXB6220Iv0QzGndc3yIhVKPCNRtFuM4Qfi82wrwfhg5swXKKOZyguugAA="
   },
   "umzug-2": {
     "src": "/images/umzug-2.webp",

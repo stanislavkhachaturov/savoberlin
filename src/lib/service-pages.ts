@@ -71,11 +71,11 @@ export const servicePages: ServicePageContent[] = [
       },
       {
         image: "entruempelung-2",
-        alt: "Kartons werden bei einer Haushaltsauflösung sorgfältig verklebt",
+        alt: "Karton wird bei der Haushaltsauflösung als zerbrechlich gekennzeichnet",
       },
       {
         image: "entruempelung-3",
-        alt: "Mitarbeiter trägt einen Umzugskarton die Treppe hinunter",
+        alt: "Gepackte Umzugskartons am Fenster einer Berliner Wohnung",
       },
     ],
     faq: [

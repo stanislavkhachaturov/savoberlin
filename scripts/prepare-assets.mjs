@@ -32,14 +32,14 @@ const SOURCES = {
   "service-gartenpflege": { local: true },
 
   // Доп. кадры для страниц услуг (Pexels / Unsplash, лицензии free-to-use)
-  // Без бородатых лиц: гладко выбритые / спиной / без лица — ближе к реальной команде
+  // Европейский / берлинский вид: гладко выбритые европейцы или только предметы / руки
   "entruempelung-2": {
-    url: "https://images.pexels.com/photos/4246120/pexels-photo-4246120.jpeg",
+    url: "https://images.pexels.com/photos/4246121/pexels-photo-4246121.jpeg",
     width: 1400,
     ratio: 4 / 3,
   },
   "entruempelung-3": {
-    url: "https://images.pexels.com/photos/7464732/pexels-photo-7464732.jpeg",
+    url: "https://images.pexels.com/photos/4569338/pexels-photo-4569338.jpeg",
     width: 1400,
     ratio: 4 / 3,
   },
