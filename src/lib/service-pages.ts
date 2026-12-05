@@ -71,11 +71,11 @@ export const servicePages: ServicePageContent[] = [
       },
       {
         image: "entruempelung-2",
-        alt: "Zwei Mitarbeiter laden Kartons aus dem Transporter bei einer Haushaltsauflösung",
+        alt: "Kartons werden bei einer Haushaltsauflösung sorgfältig verklebt",
       },
       {
         image: "entruempelung-3",
-        alt: "Karton wird beim Räumen einer Wohnung die Treppe hinaufgetragen",
+        alt: "Mitarbeiter trägt einen Umzugskarton die Treppe hinunter",
       },
     ],
     faq: [
@@ -142,11 +142,11 @@ export const servicePages: ServicePageContent[] = [
       },
       {
         image: "umzug-2",
-        alt: "Kartons gepackt — Umzug steht, Übergabe vorbereitet",
+        alt: "Kartons werden beim Umzug in den Wagen geladen",
       },
       {
         image: "umzug-3",
-        alt: "Mitarbeiter trägt Umzugskartons vom Transporter zur Haustür",
+        alt: "Umzugskartons im Transporter — Blick aus dem Laderaum zur Haustür",
       },
     ],
     faq: [
@@ -212,11 +212,11 @@ export const servicePages: ServicePageContent[] = [
       },
       {
         image: "rueckbau-2",
-        alt: "Handwerker bei Innenarbeiten nach dem Rückbau",
+        alt: "Handwerker bei Innenarbeiten und Spachtelarbeiten nach dem Rückbau",
       },
       {
         image: "rueckbau-3",
-        alt: "Endreinigung — gründliche Reinigung nach dem Ausbau",
+        alt: "Endreinigung — professionelle Glasreinigung nach dem Ausbau",
       },
     ],
     faq: [

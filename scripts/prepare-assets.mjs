@@ -32,33 +32,34 @@ const SOURCES = {
   "service-gartenpflege": { local: true },
 
   // Доп. кадры для страниц услуг (Pexels / Unsplash, лицензии free-to-use)
+  // Без бородатых лиц: гладко выбритые / спиной / без лица — ближе к реальной команде
   "entruempelung-2": {
-    url: "https://images.pexels.com/photos/4487512/pexels-photo-4487512.jpeg",
+    url: "https://images.pexels.com/photos/4246120/pexels-photo-4246120.jpeg",
     width: 1400,
     ratio: 4 / 3,
   },
   "entruempelung-3": {
-    url: "https://images.pexels.com/photos/4246093/pexels-photo-4246093.jpeg",
+    url: "https://images.pexels.com/photos/7464732/pexels-photo-7464732.jpeg",
     width: 1400,
     ratio: 4 / 3,
   },
   "umzug-2": {
-    url: "https://images.pexels.com/photos/4246202/pexels-photo-4246202.jpeg",
+    url: "https://images.pexels.com/photos/4246261/pexels-photo-4246261.jpeg",
     width: 1400,
     ratio: 4 / 3,
   },
   "umzug-3": {
-    url: "https://images.pexels.com/photos/5025669/pexels-photo-5025669.jpeg",
+    url: "https://images.pexels.com/photos/5025512/pexels-photo-5025512.jpeg",
     width: 1400,
     ratio: 4 / 3,
   },
   "rueckbau-2": {
-    url: "https://images.pexels.com/photos/6474471/pexels-photo-6474471.jpeg",
+    url: "https://images.pexels.com/photos/6473982/pexels-photo-6473982.jpeg",
     width: 1400,
     ratio: 4 / 3,
   },
   "rueckbau-3": {
-    url: "https://images.pexels.com/photos/4239031/pexels-photo-4239031.jpeg",
+    url: "https://images.pexels.com/photos/713297/pexels-photo-713297.jpeg",
     width: 1400,
     ratio: 4 / 3,
   },
