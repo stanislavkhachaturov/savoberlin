@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
+import { AnalyticsSettingsButton } from "@/components/AnalyticsConsent";
 import { Header } from "@/components/Header";
 import { contacts, legal, legalAddress } from "@/lib/site";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Базовый текст под DSGVO для статического сайта без трекинга и cookies.
+ * Базовый текст под DSGVO; анализ сайта только после согласия.
  * Перед публикацией должен проверить юрист заказчика.
  */
 export default function DatenschutzPage() {
@@ -60,10 +61,39 @@ export default function DatenschutzPage() {
             </p>
 
             <h2>4. Cookies und Analyse</h2>
-            <p>
-              Diese Website setzt keine Cookies zu Analyse- oder Marketingzwecken und bindet keine
-              Tracking-Dienste ein.
-            </p>
+            {/^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "") ? (
+              <>
+                <p>Wir verwenden Google Analytics 4 ausschließlich nach Ihrer freiwilligen
+                  Einwilligung, um Besucherzahlen, Sitzungen und Seitenaufrufe statistisch
+                  auszuwerten und die Website zu verbessern. Anbieter ist Google Ireland Limited,
+                  Gordon House, Barrow Street, Dublin 4, Irland.</p>
+                <p>Google verarbeitet dabei unter anderem pseudonyme Cookie-Kennungen,
+                  aufgerufene Seiten, Zeitpunkte der Nutzung, Browser- und Geräteinformationen sowie
+                  ungefähre Standortinformationen. Google Analytics protokolliert oder speichert
+                  einzelne IP-Adressen nach Angaben des Anbieters nicht. Wir verwenden keine
+                  Werbepersonalisierung und übermitteln keine Formularinhalte an Google Analytics.</p>
+                <p>Rechtsgrundlagen sind Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO
+                  sowie § 25 Abs. 1 TDDDG für das Speichern und Auslesen von Analyse-Cookies.
+                  Die Cookies _ga und _ga_* dienen der Wiedererkennung von Browsern und Sitzungen
+                  und sind bei uns auf bis zu sechs Monate begrenzt. Ihre Entscheidung wird für bis
+                  zu sechs Monate lokal im Browser gespeichert; dies dient der Verwaltung Ihrer
+                  Einwilligung. Ohne Einwilligung wird der Analysedienst nicht geladen.</p>
+                <p>Eine Übermittlung an Google LLC in den USA kann stattfinden. Google LLC nimmt
+                  am EU-US Data Privacy Framework teil; ergänzend können die von Google
+                  bereitgestellten Standardvertragsklauseln gelten. Informationen zur
+                  Datenverarbeitung finden Sie unter{" "}
+                  <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google Datenschutz</a>{" "}
+                  und <a href="https://business.safety.google/adsprocessorterms/" target="_blank" rel="noreferrer">Google Datenverarbeitungsbedingungen</a>.
+                  Ereignisbezogene Daten in Google Analytics werden bei uns für zwei Monate
+                  aufbewahrt; aggregierte Statistiken können darüber hinaus verfügbar bleiben.</p>
+                <p>Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.
+                  Die Website bleibt auch ohne Analyse vollständig nutzbar.</p>
+                <AnalyticsSettingsButton />
+              </>
+            ) : (
+              <p>Diese Website setzt keine Cookies zu Analyse- oder Marketingzwecken und bindet
+                keine Tracking-Dienste ein.</p>
+            )}
 
             <h2>5. Schriftarten</h2>
             <p>
