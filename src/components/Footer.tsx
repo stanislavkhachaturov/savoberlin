@@ -2,6 +2,7 @@ import Link from "next/link";
 import { footer, site } from "@/lib/site";
 import { InstagramIcon } from "./icons";
 import { Logo } from "./Logo";
+import { AnalyticsSettingsButton } from "./AnalyticsConsent";
 
 export function Footer() {
   return (
@@ -49,6 +50,7 @@ export function Footer() {
         </div>
         <div className="fbottom">
           <span>{footer.copyright}</span>
+          <AnalyticsSettingsButton />
           <span>{footer.places}</span>
         </div>
       </div>
