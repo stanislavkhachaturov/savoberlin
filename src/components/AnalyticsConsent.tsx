@@ -52,7 +52,7 @@ function deleteAnalyticsCookies() {
   }
 }
 function disableTracking() {
-  (window as TagWindow)[`ga-disable-${id}`] = true;
+  (window as unknown as TagWindow)[`ga-disable-${id}`] = true;
   deleteAnalyticsCookies();
 }
 function writeChoice(choice: "granted" | "denied") {
@@ -64,11 +64,11 @@ function writeChoice(choice: "granted" | "denied") {
 
 function sendPageView(pathname: string) {
   if (!productionHost() || readChoice() !== "granted") return;
-  const w = window as TagWindow;
+  const w = window as unknown as TagWindow;
   w[`ga-disable-${id}`] = false;
   const pageLocation = location.origin + pathname;
   let referrer = "";
-  try { if (document.referrer) referrer = new URL(document.referrer).origin + "/"; } catch {}
+  try { if (document.referrer) referrer = new URL(document.referrer).origin + "/"; } catch { /* Ignore invalid referrers. */ }
   if (!initialized) {
     w.dataLayer = w.dataLayer ?? [];
     w.gtag = function () { w.dataLayer?.push(arguments); };
